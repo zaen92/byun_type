@@ -1245,6 +1245,14 @@ body::before {
     <div class="decl-box"><p id="decl-text"></p></div>
   </div>
 
+  <!-- 📸 캡처 전용 카드 — 화면에 안 보이고 저장할 때만 사용 -->
+  <div id="capture-card" style="
+    position:fixed; top:0; left:-9999px;
+    width:390px; background:#FFFDF5;
+    padding: 28px 22px 28px;
+    font-family:'Noto Sans KR',sans-serif;
+  "></div>
+
   <div class="done-wrap">
     <button class="save-btn" id="save-btn" onclick="saveResult()">📸 결과 저장하기</button>
     <button class="done-btn" onclick="completeTest()">테스트 완료하기 🎉</button>
@@ -1509,19 +1517,100 @@ async function saveResult() {
   hint.textContent = '';
 
   try {
-    const target = document.getElementById('result');
-    const canvas = await html2canvas(target, {
+    const t = winner ? TYPES[winner] : TYPES['A'];
+
+    /* 캡처 카드 내용 동적 생성 */
+    const card = document.getElementById('capture-card');
+    card.style.borderTop = `6px solid ${t.color}`;
+
+    /* 오행 점수 계산 */
+    const total = TYPE_ORDER.reduce((s, k) => s + (scores[k] || 0), 0) || 1;
+    const topScores = TYPE_INFO
+      .map(o => ({ l: o.l, c: o.c, pct: Math.round((scores[o.k] || 0) / total * 100) }))
+      .sort((a, b) => b.pct - a.pct)
+      .slice(0, 5);
+
+    const kwHtml = t.kw.map(w =>
+      `<span style="display:inline-block;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;
+        padding:5px 13px;border-radius:999px;border:2px solid ${t.color};
+        color:${t.color};background:${t.light};margin:3px">${w}</span>`
+    ).join('');
+
+    const barsHtml = topScores.map(o =>
+      `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;color:${o.c};min-width:90px;white-space:nowrap">${o.l}</div>
+        <div style="flex:1;height:10px;background:#E8E0D0;border-radius:999px;overflow:hidden">
+          <div style="height:100%;width:${o.pct}%;background:${o.c};border-radius:999px"></div>
+        </div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;color:${o.c};min-width:34px;text-align:right">${o.pct}%</div>
+      </div>`
+    ).join('');
+
+    card.innerHTML = `
+      <!-- 헤더 -->
+      <div style="text-align:center;padding-bottom:18px;border-bottom:2px dashed #E8E0D0;margin-bottom:18px">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090;margin-bottom:8px;letter-spacing:0.08em">나의 변태력 테스트 결과 🎪</div>
+        <div style="font-size:52px;margin-bottom:6px">${t.emoji}</div>
+        <div style="display:inline-block;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;
+          padding:5px 18px;border-radius:999px;border:2px solid ${t.color};
+          color:${t.color};background:${t.light};margin-bottom:10px">${t.kw[0]}</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:26px;font-weight:700;color:${t.color};margin-bottom:4px">${t.name}</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#6A5A50;margin-bottom:10px">${t.sub}</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#6A5A50;line-height:1.8">${t.desc}</div>
+      </div>
+
+      <!-- 키워드 -->
+      <div style="margin-bottom:16px">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#2A2020;margin-bottom:10px">🏷️ 변태 키워드</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">${kwHtml}</div>
+      </div>
+
+      <!-- 점수 바 -->
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:2px dashed #E8E0D0">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#2A2020;margin-bottom:12px">📊 변태력 분석</div>
+        ${barsHtml}
+      </div>
+
+      <!-- 궁합 -->
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:2px dashed #E8E0D0">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#2A2020;margin-bottom:10px">💞 변태 궁합</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:white;border:2px solid #E8E0D0;border-radius:14px;padding:12px">
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090;margin-bottom:5px;font-weight:700">🫶 찰떡 콤비</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:${t.color};margin-bottom:4px">${t.best}</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090;line-height:1.5">${t.bestD}</div>
+          </div>
+          <div style="background:white;border:2px solid #E8E0D0;border-radius:14px;padding:12px">
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090;margin-bottom:5px;font-weight:700">⚡ 의외로 잘 맞음</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:${t.color};margin-bottom:4px">${t.good}</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090;line-height:1.5">${t.goodD}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 선언 -->
+      <div style="background:white;border:2.5px solid #2A2020;border-radius:16px;padding:16px;border-left:5px solid ${t.color}">
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:#2A2020;margin-bottom:8px">🌟 변태력 공식 선언</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#6A5A50;line-height:1.8">${t.decl.replace(/<[^>]*>/g, '')}</div>
+      </div>
+
+      <!-- 워터마크 -->
+      <div style="text-align:center;margin-top:16px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#B0A090">
+        나의 변태력 테스트 🎪 · ${userName}님의 결과
+      </div>
+    `;
+
+    /* html2canvas 캡처 */
+    const canvas = await html2canvas(card, {
       backgroundColor: '#FFFDF5',
       scale: 2,
       useCORS: true,
-      scrollX: 0,
-      scrollY: -window.scrollY,
-      windowWidth: document.documentElement.scrollWidth,
-      windowHeight: target.scrollHeight
+      logging: false,
+      width: 390,
+      windowWidth: 390
     });
 
     const link = document.createElement('a');
-    const t = winner ? TYPES[winner] : TYPES['A'];
     link.download = `변태력테스트_${userName}_${t.name}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
@@ -1529,11 +1618,10 @@ async function saveResult() {
     btn.disabled = false;
     btn.textContent = '✅ 저장 완료!';
     hint.textContent = '이미지가 다운로드됐어요 📸';
-    setTimeout(() => {
-      btn.textContent = '📸 결과 저장하기';
-      hint.textContent = '';
-    }, 2500);
+    setTimeout(() => { btn.textContent = '📸 결과 저장하기'; hint.textContent = ''; }, 2500);
+
   } catch (e) {
+    console.error(e);
     btn.disabled = false;
     btn.textContent = '📸 결과 저장하기';
     hint.textContent = '저장에 실패했어요. 다시 시도해주세요 🥺';
