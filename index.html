@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 변태력 테스트 🎪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Single+Day&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #FFFDF5;
+  --paper: #FFFFFF;
+  --ink:   #2A2020;
+  --ink2:  #6A5A50;
+  --ink3:  #B0A090;
+  --line:  #E8E0D0;
+  --scrib: #3A2A2A;
+
+  /* 타입 컬러 */
+  --c1: #FF6B9D; /* 순수 변태 — 핫핑크 */
+  --c2: #FF9500; /* 관음 변태 — 오렌지 */
+  --c3: #7B5EA7; /* 철학 변태 — 퍼플 */
+  --c4: #2DB87A; /* 무해 변태 — 그린 */
+  --c5: #E84393; /* 집착 변태 — 마젠타 */
+  --c6: #3A86FF; /* 도발 변태 — 블루 */
+  --c7: #FF4444; /* 폭발 변태 — 레드 */
+  --c8: #F5A623; /* 우주 변태 — 골드 */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 배경 격자 줄 */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 36px;
+  opacity: 0.5;
+}
+
+/* 삐뚤빼뚤 밑줄 SVG mixin */
+.wiggly {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='6'%3E%3Cpath d='M0 4 Q7.5 0 15 4 Q22.5 8 30 4 Q37.5 0 45 4 Q52.5 8 60 4' stroke='%23FF6B9D' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 6px;
+}
+
+/* ══════════════════════════════
+   COVER
+══════════════════════════════ */
+#cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 3rem 1.5rem 4rem;
+  position: relative; overflow: hidden; text-align: center;
+}
+
+/* 배경 낙서 데코 */
+.deco { position: absolute; pointer-events: none; }
+
+/* 커버 스티커 이모지들 */
+.sticker {
+  position: absolute; pointer-events: none;
+  font-size: 2rem; opacity: 0.6;
+  animation: stickFloat 5s ease-in-out infinite;
+}
+.s1 { top:8%;  left:6%;  animation-delay:0s;   font-size:2.4rem; }
+.s2 { top:12%; right:5%; animation-delay:-1.5s; font-size:1.8rem; }
+.s3 { top:70%; left:4%;  animation-delay:-3s;   font-size:2.2rem; }
+.s4 { top:75%; right:4%; animation-delay:-2s;   font-size:1.6rem; }
+.s5 { top:40%; left:2%;  animation-delay:-4s;   font-size:1.4rem; }
+.s6 { top:35%; right:3%; animation-delay:-0.5s; font-size:2rem; }
+
+@keyframes stickFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50%      { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* 배경 낙서 원 */
+.bg-scrib {
+  position: absolute; border-radius: 50%; border: 3px dashed;
+  opacity: 0.07; pointer-events: none;
+}
+.bs1 { width: 500px; height: 500px; top: -150px; right: -150px; border-color: var(--c1); }
+.bs2 { width: 350px; height: 350px; bottom: -100px; left: -100px; border-color: var(--c6); }
+.bs3 { width: 200px; height: 200px; top: 30%; left: 3%; border-color: var(--c3); }
+
+/* 커버 배지 */
+.cover-badge {
+  display: inline-block;
+  background: var(--c7);
+  color: white;
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 999px;
+  transform: rotate(-2deg);
+  margin-bottom: 1.5rem;
+  position: relative;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  letter-spacing: 0.04em;
+}
+
+/* 메인 타이틀 */
+.cover-title {
+  position: relative; margin-bottom: 1rem;
+}
+
+.cover-title .main-txt {
+  font-family: 'Single Day', cursive;
+  font-size: clamp(3.5rem, 13vw, 7rem);
+  line-height: 1; color: var(--ink);
+  display: block; position: relative;
+  letter-spacing: -0.02em;
+}
+
+/* 타이틀 아래 손그림 밑줄 SVG */
+.cover-title .title-underline {
+  display: block; width: 100%; height: 14px; margin-top: -4px;
+}
+
+.cover-title .sub-txt {
+  font-family: 'Gaegu', cursive;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  color: var(--ink2); display: block; margin-top: 0.4rem;
+  transform: rotate(1deg);
+}
+
+/* 커버 일러스트 — SVG 인라인 캐릭터 */
+.cover-illust {
+  width: 100%; max-width: 380px;
+  height: 120px; margin: 0.5rem auto 1rem;
+  position: relative;
+}
+
+/* 설명 */
+.cover-desc {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px; color: var(--ink2); line-height: 1.85;
+  margin-bottom: 2rem; position: relative; max-width: 340px;
+}
+
+/* 이름 입력 */
+.name-wrap {
+  width: 100%; max-width: 300px; margin-bottom: 1.5rem; position: relative;
+}
+
+.name-label {
+  display: block;
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; color: var(--ink2); margin-bottom: 8px;
+  transform: rotate(-1deg);
+}
+
+.name-input {
+  width: 100%; padding: 12px 18px;
+  font-family: 'Gaegu', cursive; font-size: 17px;
+  color: var(--ink); background: white;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px; outline: none;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: box-shadow 0.15s;
+  transform: rotate(0.5deg);
+}
+.name-input:focus {
+  box-shadow: 4px 4px 0 var(--c1);
+  border-color: var(--c1);
+}
+.name-input::placeholder { color: var(--ink3); }
+
+.name-warn {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; color: var(--c7);
+  margin-top: 6px; opacity: 0; transition: opacity 0.2s;
+}
+.name-warn.show { opacity: 1; }
+
+/* 시작 버튼 */
+.start-btn {
+  position: relative; cursor: pointer;
+  background: var(--c1); color: white;
+  border: 3px solid var(--ink);
+  padding: 15px 44px;
+  font-family: 'Single Day', cursive;
+  font-size: 22px; letter-spacing: 0.04em;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+  transform: rotate(-1deg);
+  margin-bottom: 1rem;
+}
+.start-btn:hover {
+  transform: rotate(-1deg) translate(-2px,-2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.start-btn:active {
+  transform: rotate(-1deg) translate(2px,2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.cover-meta {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; color: var(--ink3);
+  position: relative; transform: rotate(0.5deg);
+}
+
+/* 타입 미리보기 스티커 */
+.type-stickers {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px; max-width: 380px; margin: 1.5rem auto 0; position: relative;
+}
+.type-stk {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; font-weight: 700;
+  padding: 5px 14px; border-radius: 999px; border: 2px solid;
+  transform: rotate(var(--r,0deg));
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+/* ══════════════════════════════
+   QUIZ
+══════════════════════════════ */
+#quiz { display: none; min-height: 100vh; background: var(--bg); }
+
+/* 헤더 */
+.qz-hd {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,253,245,0.95); backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--ink);
+  height: 56px; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.qz-logo {
+  font-family: 'Single Day', cursive;
+  font-size: 20px; color: var(--c1); letter-spacing: 0.04em;
+}
+
+.qz-prog-wrap {
+  flex: 1; max-width: 240px; margin: 0 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.qz-track {
+  flex: 1; height: 8px;
+  background: var(--line); border-radius: 999px;
+  border: 2px solid var(--ink); overflow: hidden;
+}
+
+.qz-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c1), var(--c5));
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  width: 0%;
+}
+
+.qz-num {
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; font-weight: 700; color: var(--ink2); white-space: nowrap;
+}
+.qz-num span { color: var(--c1); }
+
+/* 질문 카드 */
+.q-wrap { max-width: 640px; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+
+.q-slide { display: none; animation: qBounce 0.35s cubic-bezier(0.34,1.3,0.64,1) both; }
+.q-slide.active { display: block; }
+
+@keyframes qBounce {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 질문 카테고리 */
+.q-cat {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; font-weight: 700;
+  padding: 5px 14px; border-radius: 999px; border: 2px solid;
+  margin-bottom: 1.25rem;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+.q-num-txt {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; color: var(--ink3);
+  margin-bottom: 0.5rem;
+}
+
+/* 질문 텍스트 */
+.q-text {
+  font-family: 'Single Day', cursive;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.4; color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.q-sub {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; color: var(--ink3);
+  margin-bottom: 2rem; line-height: 1.6;
+}
+
+/* 선택지 2×2 카드 */
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opt-btn {
+  background: white;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 18px 16px;
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; font-weight: 400;
+  color: var(--ink2);
+  text-align: left; cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.34,1.56,0.64,1);
+  line-height: 1.65;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 3px 3px 0 var(--line);
+  position: relative;
+}
+
+.opt-emoji { font-size: 1.6rem; display: block; }
+
+.opt-btn:hover {
+  border-color: var(--c1);
+  color: var(--ink);
+  transform: translateY(-3px) rotate(-0.5deg);
+  box-shadow: 5px 5px 0 var(--c1);
+}
+
+.opt-btn.selected {
+  background: var(--c1);
+  border-color: var(--ink);
+  color: white;
+  transform: translateY(-3px) rotate(-0.5deg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.opt-btn.selected .opt-emoji { filter: none; }
+
+/* ══════════════════════════════
+   RESULT
+══════════════════════════════ */
+#result { display: none; background: var(--bg); }
+
+/* 히어로 */
+.r-hero {
+  padding: 5rem 1.5rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+  border-bottom: 3px dashed var(--line);
+}
+
+.r-hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  border-radius: 0;
+}
+
+.r-badge {
+  display: inline-block;
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; font-weight: 700;
+  padding: 6px 22px; border-radius: 999px; border: 2.5px solid;
+  margin-bottom: 1.25rem; position: relative;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  transform: rotate(-1.5deg);
+}
+
+.r-emoji {
+  font-size: 6rem; display: block; margin-bottom: 0.75rem; position: relative;
+  animation: emojiPop 0.6s cubic-bezier(0.34,1.8,0.64,1) both;
+}
+@keyframes emojiPop {
+  from { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.r-name {
+  font-family: 'Single Day', cursive;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  line-height: 1.05; margin-bottom: 0.5rem; position: relative;
+  letter-spacing: -0.01em;
+}
+
+.r-sub-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px; color: var(--ink2);
+  margin-bottom: 1.25rem; position: relative;
+  transform: rotate(0.5deg);
+}
+
+.r-desc {
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; color: var(--ink2); font-weight: 400;
+  line-height: 1.9; max-width: 380px; margin: 0 auto; position: relative;
+}
+
+/* 결과 섹션 */
+.r-sec { max-width: 660px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+.r-sec-title {
+  font-family: 'Single Day', cursive;
+  font-size: 22px; color: var(--ink);
+  margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--line);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.r-div { height: 2px; background: var(--line); max-width: 660px; margin: 0 auto; border-style: dashed; }
+
+/* 변태력 레이더 — 점수 바 */
+.score-rows { display: flex; flex-direction: column; gap: 14px; }
+
+.score-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--line);
+}
+.score-row:last-child { border-bottom: none; }
+
+.score-lbl-wrap { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+.score-e { font-size: 1.2rem; }
+.score-l { font-family: 'Gaegu', cursive; font-size: 14px; font-weight: 700; }
+
+.score-track {
+  flex: 1; height: 12px;
+  background: var(--line); border-radius: 999px;
+  border: 2px solid rgba(0,0,0,0.08); overflow: hidden;
+}
+.score-fill {
+  height: 100%; border-radius: 999px; width: 0%;
+  transition: width 1.2s cubic-bezier(0.34,1.3,0.64,1);
+}
+.score-pct {
+  font-family: 'Gaegu', cursive; font-size: 14px; font-weight: 700;
+  min-width: 36px; text-align: right;
+}
+
+/* 키워드 태그 */
+.kw-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.kw-tag {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; font-weight: 700;
+  padding: 6px 16px; border-radius: 999px; border: 2px solid;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+/* 궁합 */
+.compat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.compat-card {
+  background: white; border: 2.5px solid var(--ink);
+  border-radius: 20px; padding: 1.4rem;
+  box-shadow: 4px 4px 0 var(--line);
+  position: relative; overflow: hidden;
+}
+
+.compat-tag {
+  font-family: 'Gaegu', cursive;
+  font-size: 14px; color: var(--ink3); margin-bottom: 8px; font-weight: 700;
+}
+.compat-name {
+  font-family: 'Single Day', cursive;
+  font-size: 1.3rem; margin-bottom: 5px;
+}
+.compat-desc { font-family: 'Gaegu', cursive; font-size: 13px; color: var(--ink3); line-height: 1.65; }
+
+/* 조언 */
+.advice-list { display: flex; flex-direction: column; }
+.advice-item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.advice-item:last-child { border-bottom: none; }
+.advice-ico { font-size: 1.3rem; min-width: 24px; }
+.advice-txt { font-family: 'Gaegu', cursive; font-size: 15px; color: var(--ink2); line-height: 1.8; }
+.advice-txt strong { color: var(--ink); font-weight: 700; }
+
+/* 변태력 선언 박스 */
+.decl-box {
+  background: white; border: 3px solid var(--ink);
+  border-radius: 20px; padding: 1.75rem;
+  box-shadow: 5px 5px 0 var(--line);
+  transform: rotate(-0.5deg);
+  position: relative;
+}
+.decl-box::before {
+  content: '✨';
+  position: absolute; top: -14px; left: 20px;
+  font-size: 1.4rem;
+}
+.decl-box p {
+  font-family: 'Gaegu', cursive;
+  font-size: 15px; color: var(--ink2); line-height: 1.95;
+}
+.decl-box p strong { color: var(--ink); font-weight: 700; }
+
+/* 결과 저장 버튼 */
+.done-wrap { text-align: center; padding: 3rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.save-btn {
+  background: var(--c1); color: white;
+  border: 3px solid var(--ink);
+  padding: 14px 40px;
+  font-family: 'Single Day', cursive;
+  font-size: 20px; letter-spacing: 0.04em;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.save-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.save-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.save-btn:disabled { background: var(--ink3); box-shadow: 2px 2px 0 var(--line); cursor: not-allowed; transform: none; }
+
+.save-hint { font-family: 'Gaegu', cursive; font-size: 14px; color: var(--ink3); min-height: 20px; }
+  background: transparent; border: 2.5px solid var(--ink);
+  color: var(--ink2); padding: 13px 36px;
+  font-family: 'Gaegu', cursive; font-size: 16px;
+  border-radius: 999px; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--line);
+  transition: all 0.15s;
+}
+.done-btn:hover { border-color: var(--c1); color: var(--c1); box-shadow: 3px 3px 0 var(--c1); }
+
+/* 완료 오버레이 */
+#ov {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: var(--bg);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+#ov.show { display: flex; }
+.ov-e { font-size: 5rem; margin-bottom: 1.5rem; animation: emojiPop 0.5s ease; }
+.ov-t { font-family: 'Single Day', cursive; font-size: 2rem; margin-bottom: 0.75rem; }
+.ov-d { font-family: 'Gaegu', cursive; font-size: 15px; color: var(--ink3); line-height: 2; }
+
+/* 모바일 */
+@media (max-width: 600px) {
+  #cover { padding: 2.5rem 1.25rem 3.5rem; }
+  .q-wrap { padding: 2.5rem 1.25rem 2.5rem; }
+  .opts { grid-template-columns: 1fr; gap: 10px; }
+  .opt-btn { font-size: 15px; padding: 15px 16px; }
+  .q-text { font-size: clamp(1.25rem, 6vw, 1.75rem); }
+  .r-hero { padding: 4rem 1.25rem 3rem; }
+  .r-name { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  .compat-grid { grid-template-columns: 1fr; }
+  .r-sec { padding: 2rem 1.25rem; }
+  .score-lbl-wrap { min-width: 110px; }
+  .qz-hd { padding: 0 1rem; }
+  .qz-prog-wrap { max-width: 180px; margin: 0 1rem; }
+}
+@media (max-width: 380px) {
+  .cover-title .main-txt { font-size: clamp(3rem,13vw,4.5rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<section id="cover">
+
+  <!-- 배경 낙서 원 -->
+  <div class="bg-scrib bs1"></div>
+  <div class="bg-scrib bs2"></div>
+  <div class="bg-scrib bs3"></div>
+
+  <!-- 떠다니는 스티커 이모지 -->
+  <div class="sticker s1">🌀</div>
+  <div class="sticker s2">⚡</div>
+  <div class="sticker s3">🫧</div>
+  <div class="sticker s4">🎪</div>
+  <div class="sticker s5">✨</div>
+  <div class="sticker s6">🌈</div>
+
+  <div class="cover-badge">🎉 진짜 솔직하게 골라봐요</div>
+
+  <div class="cover-title">
+    <span class="main-txt">나의 변태력</span>
+    <!-- 손그림 밑줄 -->
+    <svg class="title-underline" viewBox="0 0 400 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 10 Q40 4 80 10 Q120 16 160 10 Q200 4 240 10 Q280 16 320 10 Q360 4 396 8" stroke="#FF6B9D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="sub-txt">테스트 🎈</span>
+  </div>
+
+  <!-- 커버 일러스트 — 손그림 캐릭터 4명 -->
+  <div class="cover-illust">
+    <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <!-- 캐릭터1 — 핫핑크 -->
+      <circle cx="52" cy="52" r="26" fill="#FFD6E8" stroke="#FF6B9D" stroke-width="2.5"/>
+      <circle cx="44" cy="48" r="4" fill="#2A2020"/>
+      <circle cx="60" cy="48" r="4" fill="#2A2020"/>
+      <circle cx="45.5" cy="46.5" r="1.5" fill="white"/>
+      <circle cx="61.5" cy="46.5" r="1.5" fill="white"/>
+      <path d="M44 60 Q52 67 60 60" stroke="#FF6B9D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="40" cy="54" rx="4" ry="3" fill="#FFB3D1" opacity="0.8"/>
+      <ellipse cx="64" cy="54" rx="4" ry="3" fill="#FFB3D1" opacity="0.8"/>
+      <path d="M30 36 Q52 18 74 36" stroke="#FF6B9D" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <!-- 하트 -->
+      <path d="M68 26 C68 24 70 22 72 24 C74 22 76 24 76 26 C76 30 72 34 72 34 C72 34 68 30 68 26Z" fill="#FF6B9D"/>
+      <!-- 팔 -->
+      <path d="M36 70 Q22 80 20 92" stroke="#FFB3D1" stroke-width="6" stroke-linecap="round"/>
+      <path d="M68 70 Q82 80 84 92" stroke="#FFB3D1" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- 캐릭터2 — 오렌지 -->
+      <circle cx="138" cy="50" r="26" fill="#FFE5CC" stroke="#FF9500" stroke-width="2.5"/>
+      <circle cx="130" cy="46" r="4" fill="#2A2020"/>
+      <circle cx="146" cy="46" r="4" fill="#2A2020"/>
+      <circle cx="131.5" cy="44.5" r="1.5" fill="white"/>
+      <circle cx="147.5" cy="44.5" r="1.5" fill="white"/>
+      <!-- 윙크 -->
+      <path d="M130 43 Q133 41 136 43" stroke="#2A2020" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M130 58 Q138 65 146 58" stroke="#FF9500" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="126" cy="52" rx="4" ry="3" fill="#FFCC99" opacity="0.8"/>
+      <ellipse cx="150" cy="52" rx="4" ry="3" fill="#FFCC99" opacity="0.8"/>
+      <!-- 곱슬머리 -->
+      <circle cx="122" cy="34" r="9" fill="#FF9500"/>
+      <circle cx="138" cy="27" r="10" fill="#FF9500"/>
+      <circle cx="154" cy="34" r="9" fill="#FF9500"/>
+      <path d="M122 68 Q108 78 106 90" stroke="#FFCC99" stroke-width="6" stroke-linecap="round"/>
+      <path d="M154 68 Q168 78 170 90" stroke="#FFCC99" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- 캐릭터3 — 퍼플 -->
+      <circle cx="228" cy="52" r="26" fill="#E8DEFF" stroke="#7B5EA7" stroke-width="2.5"/>
+      <circle cx="220" cy="48" r="4" fill="#2A2020"/>
+      <circle cx="236" cy="48" r="4" fill="#2A2020"/>
+      <circle cx="221.5" cy="46.5" r="1.5" fill="white"/>
+      <circle cx="237.5" cy="46.5" r="1.5" fill="white"/>
+      <path d="M222 60 Q228 65 234 60" stroke="#7B5EA7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="216" cy="54" rx="4" ry="3" fill="#C5ADFF" opacity="0.8"/>
+      <ellipse cx="240" cy="54" rx="4" ry="3" fill="#C5ADFF" opacity="0.8"/>
+      <!-- 뾰족 머리 -->
+      <path d="M208 42 Q214 22 220 34 Q224 16 228 30 Q232 16 236 34 Q242 22 248 42" fill="#7B5EA7" stroke="#7B5EA7" stroke-width="1" stroke-linejoin="round"/>
+      <!-- 안경 -->
+      <rect x="217" y="44" width="10" height="8" rx="3" stroke="#7B5EA7" stroke-width="1.8" fill="none"/>
+      <rect x="229" y="44" width="10" height="8" rx="3" stroke="#7B5EA7" stroke-width="1.8" fill="none"/>
+      <line x1="227" y1="48" x2="229" y2="48" stroke="#7B5EA7" stroke-width="1.8"/>
+      <path d="M212 70 Q198 80 196 92" stroke="#C5ADFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M244 70 Q258 80 260 92" stroke="#C5ADFF" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- 캐릭터4 — 그린 -->
+      <circle cx="318" cy="50" r="26" fill="#D0F5E8" stroke="#2DB87A" stroke-width="2.5"/>
+      <circle cx="310" cy="46" r="4" fill="#2A2020"/>
+      <circle cx="326" cy="46" r="4" fill="#2A2020"/>
+      <circle cx="311.5" cy="44.5" r="1.5" fill="white"/>
+      <circle cx="327.5" cy="44.5" r="1.5" fill="white"/>
+      <path d="M310 60 Q318 67 326 60" stroke="#2DB87A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="306" cy="53" rx="4" ry="3" fill="#9AE4C4" opacity="0.8"/>
+      <ellipse cx="330" cy="53" rx="4" ry="3" fill="#9AE4C4" opacity="0.8"/>
+      <!-- 단발 -->
+      <path d="M295 48 Q295 26 318 24 Q341 26 341 48" fill="#2DB87A" stroke="#2DB87A" stroke-width="1"/>
+      <!-- 별 -->
+      <path d="M340 28 L342 24 L344 28 L348 30 L344 32 L342 36 L340 32 L336 30 Z" fill="#F5A623" stroke="none"/>
+      <path d="M302 68 Q288 78 286 90" stroke="#9AE4C4" stroke-width="6" stroke-linecap="round"/>
+      <path d="M334 68 Q348 78 350 90" stroke="#9AE4C4" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- 바닥 선 -->
+      <path d="M10 100 Q190 96 370 100" stroke="#E8E0D0" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+
+      <!-- 캐릭터 사이 낙서 -->
+      <text x="97" y="70" font-size="18" text-anchor="middle" fill="#FF6B9D" opacity="0.6">💕</text>
+      <text x="186" y="68" font-size="16" text-anchor="middle" fill="#7B5EA7" opacity="0.6">✨</text>
+      <text x="278" y="70" font-size="18" text-anchor="middle" fill="#2DB87A" opacity="0.6">🌀</text>
+    </svg>
+  </div>
+
+  <p class="cover-desc">
+    18개의 솔직한 선택으로 밝혀지는<br>
+    나의 진짜 변태력 타입 🎪<br>
+    <span style="color:var(--ink3);font-size:14px">부담 갖지 말고 편하게 골라봐요 🙈</span>
+  </p>
+
+  <div class="name-wrap">
+    <label class="name-label" for="uname">👉 이름이 뭐예요?</label>
+    <input type="text" id="uname" class="name-input" placeholder="이름을 써줘요..." maxlength="20" autocomplete="off">
+    <p class="name-warn" id="name-warn">이름을 입력해야 시작할 수 있어요 🥺</p>
+  </div>
+
+  <button class="start-btn" onclick="handleStart()">
+    변태력 측정 시작 🚀
+  </button>
+  <p class="cover-meta">[ 18문항 · 약 2분 · 8가지 변태 타입 ]</p>
+
+  <div class="type-stickers">
+    <span class="type-stk" style="color:var(--c1);border-color:var(--c1);background:#FFF0F6;--r:-2deg">🌸 순수 변태</span>
+    <span class="type-stk" style="color:var(--c2);border-color:var(--c2);background:#FFF6EC;--r:1.5deg">👁️ 관음 변태</span>
+    <span class="type-stk" style="color:var(--c3);border-color:var(--c3);background:#F4EEFF;--r:-1deg">🧠 철학 변태</span>
+    <span class="type-stk" style="color:var(--c4);border-color:var(--c4);background:#EDFAF3;--r:2deg">🌿 무해 변태</span>
+    <span class="type-stk" style="color:var(--c5);border-color:var(--c5);background:#FFE8F4;--r:-1.5deg">💘 집착 변태</span>
+    <span class="type-stk" style="color:var(--c6);border-color:var(--c6);background:#EAF3FF;--r:1deg">⚡ 도발 변태</span>
+    <span class="type-stk" style="color:var(--c7);border-color:var(--c7);background:#FFF0F0;--r:-2deg">🔥 폭발 변태</span>
+    <span class="type-stk" style="color:var(--c8);border-color:var(--c8);background:#FFFBEC;--r:1.5deg">🌌 우주 변태</span>
+  </div>
+</section>
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<section id="quiz">
+  <div class="qz-hd">
+    <span class="qz-logo">변태력 테스트 🎪</span>
+    <div class="qz-prog-wrap">
+      <div class="qz-track"><div class="qz-fill" id="qz-fill"></div></div>
+      <span class="qz-num"><span id="qz-cur">1</span> / 18</span>
+    </div>
+    <div style="width:40px"></div>
+  </div>
+
+  <div class="q-wrap">
+
+    <!-- Q1 -->
+    <div class="q-slide" id="q1">
+      <div class="q-cat" style="color:var(--c1);border-color:var(--c1);background:#FFF0F6">🌸 순수함 테스트</div>
+      <div class="q-num-txt">Q 01 / 18</div>
+      <div class="q-text">좋아하는 사람 생기면 제일 먼저 뭐 해요?</div>
+      <div class="q-sub">솔직하게 골라봐요 🙈</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(1,'A',2)">
+          <span class="opt-emoji">🌸</span>
+          SNS 전부 탐방. 어디 사는지까지 파악 완료
+        </button>
+        <button class="opt-btn" onclick="answer(1,'B',2)">
+          <span class="opt-emoji">📓</span>
+          그 사람 이름 노트에 수백 번 써봄
+        </button>
+        <button class="opt-btn" onclick="answer(1,'C',1)">
+          <span class="opt-emoji">😶</span>
+          아무것도 안 함. 혼자 상상으로 만족
+        </button>
+        <button class="opt-btn" onclick="answer(1,'D',1)">
+          <span class="opt-emoji">😎</span>
+          직접 연락해봄. 빠른 게 최고지
+        </button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-slide" id="q2">
+      <div class="q-cat" style="color:var(--c2);border-color:var(--c2);background:#FFF6EC">👁️ 관찰력 테스트</div>
+      <div class="q-num-txt">Q 02 / 18</div>
+      <div class="q-text">카페에서 옆 테이블 대화, 나는?</div>
+      <div class="q-sub">뒤에서 들려오는 남의 이야기 🎧</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(2,'E',2)">
+          <span class="opt-emoji">🎧</span>
+          이어폰 끼고 있어도 귀는 열려 있음. 다 들음
+        </button>
+        <button class="opt-btn" onclick="answer(2,'F',2)">
+          <span class="opt-emoji">📱</span>
+          폰 보는 척하면서 사실 그 드라마 실시간 시청 중
+        </button>
+        <button class="opt-btn" onclick="answer(2,'G',1)">
+          <span class="opt-emoji">🙄</span>
+          뭔 말인지 들리긴 하는데 큰 관심 없음
+        </button>
+        <button class="opt-btn" onclick="answer(2,'H',1)">
+          <span class="opt-emoji">😇</span>
+          남의 얘기 엿듣는 건 실례잖아요
+        </button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-slide" id="q3">
+      <div class="q-cat" style="color:var(--c3);border-color:var(--c3);background:#F4EEFF">🧠 철학 변태 테스트</div>
+      <div class="q-num-txt">Q 03 / 18</div>
+      <div class="q-text">자다가 새벽 3시에 갑자기 든 생각은?</div>
+      <div class="q-sub">심야의 뇌가 꺼낸 주제 🌙</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(3,'C',2)">
+          <span class="opt-emoji">🌌</span>
+          "우주가 팽창하다가 멈추면 그다음엔 뭐지..."
+        </button>
+        <button class="opt-btn" onclick="answer(3,'C',2)">
+          <span class="opt-emoji">🪞</span>
+          "거울 속 나는 나인가 아닌가..."
+        </button>
+        <button class="opt-btn" onclick="answer(3,'A',1)">
+          <span class="opt-emoji">💭</span>
+          아까 그 사람이 나한테 왜 그랬는지 분석 중
+        </button>
+        <button class="opt-btn" onclick="answer(3,'G',1)">
+          <span class="opt-emoji">😴</span>
+          그냥 자야지. 배고프다
+        </button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-slide" id="q4">
+      <div class="q-cat" style="color:var(--c4);border-color:var(--c4);background:#EDFAF3">🌿 무해함 테스트</div>
+      <div class="q-num-txt">Q 04 / 18</div>
+      <div class="q-text">변태력 테스트 결과를 받으면 나는?</div>
+      <div class="q-sub">이 테스트 후 내 행동 예측 🎯</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(4,'D',2)">
+          <span class="opt-emoji">📢</span>
+          단톡방에 바로 공유. 너네도 해봐!
+        </button>
+        <button class="opt-btn" onclick="answer(4,'A',1)">
+          <span class="opt-emoji">🤫</span>
+          혼자 간직. 이건 나만 알아야 해
+        </button>
+        <button class="opt-btn" onclick="answer(4,'B',2)">
+          <span class="opt-emoji">🔄</span>
+          마음에 안 들면 원하는 결과 나올 때까지 재시도
+        </button>
+        <button class="opt-btn" onclick="answer(4,'G',1)">
+          <span class="opt-emoji">😌</span>
+          결과 읽고 "맞네" 하고 덮어둠
+        </button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-slide" id="q5">
+      <div class="q-cat" style="color:var(--c5);border-color:var(--c5);background:#FFE8F4">💘 집착 레벨 테스트</div>
+      <div class="q-num-txt">Q 05 / 18</div>
+      <div class="q-text">좋아하는 연예인이 생기면?</div>
+      <div class="q-sub">입덕 후 나의 첫 72시간 👀</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(5,'B',2)">
+          <span class="opt-emoji">📚</span>
+          데뷔부터 어제까지 모든 영상 정주행 시작
+        </button>
+        <button class="opt-btn" onclick="answer(5,'E',2)">
+          <span class="opt-emoji">🔍</span>
+          관련 커뮤, 팬카페, 위키 전부 정독
+        </button>
+        <button class="opt-btn" onclick="answer(5,'F',1)">
+          <span class="opt-emoji">😊</span>
+          앨범 하나 사고 음악 들으면서 가볍게 즐김
+        </button>
+        <button class="opt-btn" onclick="answer(5,'G',1)">
+          <span class="opt-emoji">🤷</span>
+          연예인한테는 크게 집착 안 하는 편
+        </button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-slide" id="q6">
+      <div class="q-cat" style="color:var(--c6);border-color:var(--c6);background:#EAF3FF">⚡ 도발력 테스트</div>
+      <div class="q-num-txt">Q 06 / 18</div>
+      <div class="q-text">단체 채팅방 분위기가 조용할 때 나는?</div>
+      <div class="q-sub">침묵 앞에서 나의 선택 💬</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(6,'D',2)">
+          <span class="opt-emoji">💣</span>
+          뜬금없는 드립 하나 던져서 분위기 흔들기
+        </button>
+        <button class="opt-btn" onclick="answer(6,'F',1)">
+          <span class="opt-emoji">📸</span>
+          짤이나 밈 하나 던져봄
+        </button>
+        <button class="opt-btn" onclick="answer(6,'G',1)">
+          <span class="opt-emoji">🤐</span>
+          내가 먼저 말 꺼내기 쑥스러워서 기다림
+        </button>
+        <button class="opt-btn" onclick="answer(6,'H',2)">
+          <span class="opt-emoji">🌙</span>
+          조용한 게 좋아서 그냥 구경만 함
+        </button>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-slide" id="q7">
+      <div class="q-cat" style="color:var(--c7);border-color:var(--c7);background:#FFF0F0">🔥 폭발력 테스트</div>
+      <div class="q-num-txt">Q 07 / 18</div>
+      <div class="q-text">줄 서 있는데 새치기를 당했어요. 나는?</div>
+      <div class="q-sub">나의 참을성 측정 💢</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(7,'F',2)">
+          <span class="opt-emoji">😤</span>
+          속으로 분노 폭발 중이지만 말 못 함. 뒤에서 레이저 눈빛
+        </button>
+        <button class="opt-btn" onclick="answer(7,'D',2)">
+          <span class="opt-emoji">🗣️</span>
+          바로 말함. "저 먼저였는데요?" 쿨하게
+        </button>
+        <button class="opt-btn" onclick="answer(7,'G',1)">
+          <span class="opt-emoji">😌</span>
+          그냥 넘어감. 별거 아니잖아
+        </button>
+        <button class="opt-btn" onclick="answer(7,'B',1)">
+          <span class="opt-emoji">🤔</span>
+          혼자 시뮬레이션 돌림. "내가 뭐라고 했으면..." 상상
+        </button>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-slide" id="q8">
+      <div class="q-cat" style="color:var(--c8);border-color:var(--c8);background:#FFFBEC">🌌 우주 변태 테스트</div>
+      <div class="q-num-txt">Q 08 / 18</div>
+      <div class="q-text">남들이 이상하다고 하는 취미가 있나요?</div>
+      <div class="q-sub">나의 독특함 레벨 체크 🌀</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(8,'C',2)">
+          <span class="opt-emoji">🌀</span>
+          있음. 말하면 다들 "...그게 뭐야?" 함
+        </button>
+        <button class="opt-btn" onclick="answer(8,'E',1)">
+          <span class="opt-emoji">🤓</span>
+          있긴 한데 취미가 아니라 연구라고 생각함
+        </button>
+        <button class="opt-btn" onclick="answer(8,'F',1)">
+          <span class="opt-emoji">😅</span>
+          남들이 이상하다고 하는 게 이상한 거지
+        </button>
+        <button class="opt-btn" onclick="answer(8,'G',1)">
+          <span class="opt-emoji">🙂</span>
+          없는 것 같음. 평범하게 사는 편
+        </button>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-slide" id="q9">
+      <div class="q-cat" style="color:var(--c1);border-color:var(--c1);background:#FFF0F6">🌸 순수함 테스트 2</div>
+      <div class="q-num-txt">Q 09 / 18</div>
+      <div class="q-text">길에서 아는 사람을 발견했는데 먼저 보임. 나는?</div>
+      <div class="q-sub">마주침의 순간 내 선택 🙈</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(9,'H',2)">
+          <span class="opt-emoji">🏃</span>
+          못 본 척하고 반대 방향으로 슬쩍 회피
+        </button>
+        <button class="opt-btn" onclick="answer(9,'D',2)">
+          <span class="opt-emoji">👋</span>
+          먼저 크게 손 흔들고 다가감
+        </button>
+        <button class="opt-btn" onclick="answer(9,'F',1)">
+          <span class="opt-emoji">😳</span>
+          상대방이 먼저 볼 때까지 기다림
+        </button>
+        <button class="opt-btn" onclick="answer(9,'B',1)">
+          <span class="opt-emoji">🕵️</span>
+          몰래 관찰하다가 상황 봐서 결정
+        </button>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-slide" id="q10">
+      <div class="q-cat" style="color:var(--c2);border-color:var(--c2);background:#FFF6EC">👁️ 관음 테스트 2</div>
+      <div class="q-num-txt">Q 10 / 18</div>
+      <div class="q-text">유튜브 알고리즘이 이상한 영상 추천해줬어요. 나는?</div>
+      <div class="q-sub">호기심과 이성 사이에서 📺</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(10,'E',2)">
+          <span class="opt-emoji">👀</span>
+          클릭. 당연하지. 뭔지 봐야 알잖아
+        </button>
+        <button class="opt-btn" onclick="answer(10,'A',1)">
+          <span class="opt-emoji">🕵️</span>
+          제목이랑 썸네일만 정독하고 판단
+        </button>
+        <button class="opt-btn" onclick="answer(10,'C',1)">
+          <span class="opt-emoji">🤔</span>
+          "왜 이게 추천됐지?" 알고리즘 분석 시작
+        </button>
+        <button class="opt-btn" onclick="answer(10,'G',1)">
+          <span class="opt-emoji">🚫</span>
+          관심없음 처리하고 넘어감
+        </button>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-slide" id="q11">
+      <div class="q-cat" style="color:var(--c5);border-color:var(--c5);background:#FFE8F4">💘 집착 테스트 2</div>
+      <div class="q-num-txt">Q 11 / 18</div>
+      <div class="q-text">좋아하는 음식이 생기면?</div>
+      <div class="q-sub">집착 대상의 스펙트럼 측정 🍜</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(11,'B',2)">
+          <span class="opt-emoji">📍</span>
+          전국 맛집 전부 찾아다님. 이게 진짜지
+        </button>
+        <button class="opt-btn" onclick="answer(11,'F',1)">
+          <span class="opt-emoji">🔄</span>
+          질릴 때까지 매일 먹다가 갑자기 질림
+        </button>
+        <button class="opt-btn" onclick="answer(11,'A',1)">
+          <span class="opt-emoji">🍳</span>
+          직접 만들어보기 시작. 레시피 연구
+        </button>
+        <button class="opt-btn" onclick="answer(11,'G',1)">
+          <span class="opt-emoji">😋</span>
+          맛있으면 됐지. 그렇게 깊이 파지 않음
+        </button>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-slide" id="q12">
+      <div class="q-cat" style="color:var(--c6);border-color:var(--c6);background:#EAF3FF">⚡ 도발력 테스트 2</div>
+      <div class="q-num-txt">Q 12 / 18</div>
+      <div class="q-text">가장 친한 친구를 한 마디로 표현하면?</div>
+      <div class="q-sub">내 주변 사람 분석 🧩</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(12,'D',2)">
+          <span class="opt-emoji">🔥</span>
+          나랑 비슷하게 조금 이상한 친구
+        </button>
+        <button class="opt-btn" onclick="answer(12,'H',1)">
+          <span class="opt-emoji">🌿</span>
+          나를 이해해주는 따뜻한 친구
+        </button>
+        <button class="opt-btn" onclick="answer(12,'C',1)">
+          <span class="opt-emoji">🧠</span>
+          대화하면 새로운 걸 배우게 되는 친구
+        </button>
+        <button class="opt-btn" onclick="answer(12,'F',1)">
+          <span class="opt-emoji">😂</span>
+          같이 있으면 웃음 멈추기 힘든 친구
+        </button>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-slide" id="q13">
+      <div class="q-cat" style="color:var(--c7);border-color:var(--c7);background:#FFF0F0">🔥 폭발 테스트 2</div>
+      <div class="q-num-txt">Q 13 / 18</div>
+      <div class="q-text">드라마 보다가 결말이 마음에 안 들면?</div>
+      <div class="q-sub">내 감정 폭발 지수 측정 🎬</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(13,'F',2)">
+          <span class="opt-emoji">😤</span>
+          리뷰 사이트에 분노의 별점 1개 남기러 감
+        </button>
+        <button class="opt-btn" onclick="answer(13,'B',1)">
+          <span class="opt-emoji">✍️</span>
+          내 머릿속으로 결말 다시 씀
+        </button>
+        <button class="opt-btn" onclick="answer(13,'C',1)">
+          <span class="opt-emoji">🤔</span>
+          "왜 이런 결말을 선택했을까" 작가 의도 분석
+        </button>
+        <button class="opt-btn" onclick="answer(13,'G',1)">
+          <span class="opt-emoji">😌</span>
+          아쉽지만 넘어감. 뭐 어때
+        </button>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-slide" id="q14">
+      <div class="q-cat" style="color:var(--c8);border-color:var(--c8);background:#FFFBEC">🌌 우주 변태 테스트 2</div>
+      <div class="q-num-txt">Q 14 / 18</div>
+      <div class="q-text">친구가 "그거 알아?" 하고 이상한 지식 공유. 나는?</div>
+      <div class="q-sub">잡학 지식에 대한 나의 반응 📚</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(14,'C',2)">
+          <span class="opt-emoji">🤩</span>
+          관련 지식 5개 추가로 알려줌. 나도 알고 있었거든
+        </button>
+        <button class="opt-btn" onclick="answer(14,'E',1)">
+          <span class="opt-emoji">🔍</span>
+          집에 가서 혼자 더 파고듦
+        </button>
+        <button class="opt-btn" onclick="answer(14,'D',1)">
+          <span class="opt-emoji">😂</span>
+          재밌다고 하고 다른 친구들한테도 바로 공유
+        </button>
+        <button class="opt-btn" onclick="answer(14,'G',1)">
+          <span class="opt-emoji">😑</span>
+          그렇구나. 근데 그게 나랑 무슨 상관이야
+        </button>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-slide" id="q15">
+      <div class="q-cat" style="color:var(--c3);border-color:var(--c3);background:#F4EEFF">🧠 철학 변태 테스트 2</div>
+      <div class="q-num-txt">Q 15 / 18</div>
+      <div class="q-text">가장 무서운 것이 뭐예요?</div>
+      <div class="q-sub">공포의 본질 분석 👻</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(15,'C',2)">
+          <span class="opt-emoji">🪞</span>
+          내가 진짜 나인지 모르게 되는 것
+        </button>
+        <button class="opt-btn" onclick="answer(15,'B',1)">
+          <span class="opt-emoji">👻</span>
+          잊혀지는 것. 존재가 지워지는 것
+        </button>
+        <button class="opt-btn" onclick="answer(15,'H',1)">
+          <span class="opt-emoji">💔</span>
+          소중한 사람을 잃는 것
+        </button>
+        <button class="opt-btn" onclick="answer(15,'G',1)">
+          <span class="opt-emoji">😅</span>
+          굳이 꼽으면... 바퀴벌레
+        </button>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="q-slide" id="q16">
+      <div class="q-cat" style="color:var(--c1);border-color:var(--c1);background:#FFF0F6">🌸 순수함 최종 테스트</div>
+      <div class="q-num-txt">Q 16 / 18</div>
+      <div class="q-text">첫인상에서 상대방에 대해 뭘 제일 먼저 봐요?</div>
+      <div class="q-sub">나의 관찰 포인트 👀</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(16,'A',2)">
+          <span class="opt-emoji">👁️</span>
+          눈빛. 눈에서 다 보임
+        </button>
+        <button class="opt-btn" onclick="answer(16,'E',1)">
+          <span class="opt-emoji">🎒</span>
+          가방이나 소지품. 취향 파악 가능
+        </button>
+        <button class="opt-btn" onclick="answer(16,'F',1)">
+          <span class="opt-emoji">😄</span>
+          웃는 방식. 사람은 웃음에서 드러남
+        </button>
+        <button class="opt-btn" onclick="answer(16,'C',1)">
+          <span class="opt-emoji">💬</span>
+          말 선택. 단어 하나하나가 그 사람을 말해줌
+        </button>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-slide" id="q17">
+      <div class="q-cat" style="color:var(--c4);border-color:var(--c4);background:#EDFAF3">🌿 무해함 최종 테스트</div>
+      <div class="q-num-txt">Q 17 / 18</div>
+      <div class="q-text">혼자 있을 때 나는?</div>
+      <div class="q-sub">혼자만의 시간 속 진짜 나 🪴</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(17,'H',2)">
+          <span class="opt-emoji">🫶</span>
+          생각 비우고 그냥 멍하니 있음. 이게 제일 좋아
+        </button>
+        <button class="opt-btn" onclick="answer(17,'C',1)">
+          <span class="opt-emoji">📖</span>
+          책 읽거나 유튜브 보면서 뭔가 배움
+        </button>
+        <button class="opt-btn" onclick="answer(17,'A',1)">
+          <span class="opt-emoji">🌀</span>
+          그 사람 생각함. 계속. 멈추질 않아
+        </button>
+        <button class="opt-btn" onclick="answer(17,'D',1)">
+          <span class="opt-emoji">🎮</span>
+          유튜브 쇼츠 무한 스크롤 or 게임
+        </button>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="q-slide" id="q18">
+      <div class="q-cat" style="color:var(--c5);border-color:var(--c5);background:#FFE8F4">💘 최후의 질문</div>
+      <div class="q-num-txt">Q 18 / 18</div>
+      <div class="q-text">나의 변태력을 스스로 평가하면?</div>
+      <div class="q-sub">셀프 진단 타임 🎯</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(18,'F',2)">
+          <span class="opt-emoji">😈</span>
+          꽤 심각한 편. 나도 알아
+        </button>
+        <button class="opt-btn" onclick="answer(18,'H',2)">
+          <span class="opt-emoji">😇</span>
+          완전 정상임. 이 테스트가 이상한 거야
+        </button>
+        <button class="opt-btn" onclick="answer(18,'A',1)">
+          <span class="opt-emoji">🤔</span>
+          특정 분야에서만 이상함. 분야가 문제지
+        </button>
+        <button class="opt-btn" onclick="answer(18,'C',1)">
+          <span class="opt-emoji">🌀</span>
+          변태라는 기준 자체가 상대적이지 않나요?
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ RESULT ══════════════════ -->
+<section id="result">
+  <div class="r-hero">
+    <div class="r-hero-bg" id="r-bg"></div>
+    <div class="r-badge" id="r-badge"></div>
+    <span class="r-emoji" id="r-emoji"></span>
+    <div class="r-name" id="r-name"></div>
+    <div class="r-sub-name" id="r-sub-name"></div>
+    <p class="r-desc" id="r-desc"></p>
+  </div>
+
+  <div class="r-sec">
+    <div class="r-sec-title">📊 변태력 분석 레이더</div>
+    <div class="score-rows" id="score-rows"></div>
+  </div>
+
+  <div class="r-sec" style="padding-top:0">
+    <div class="r-sec-title">🏷️ 나의 변태 키워드</div>
+    <div class="kw-wrap" id="kw-wrap"></div>
+  </div>
+
+  <div class="r-sec" style="padding-top:0">
+    <div class="r-sec-title">💞 변태 궁합</div>
+    <div class="compat-grid">
+      <div class="compat-card">
+        <div class="compat-tag">🫶 찰떡 변태 콤비</div>
+        <div class="compat-name" id="best-name"></div>
+        <div class="compat-desc" id="best-desc"></div>
+      </div>
+      <div class="compat-card">
+        <div class="compat-tag">⚡ 의외로 잘 맞음</div>
+        <div class="compat-name" id="good-name"></div>
+        <div class="compat-desc" id="good-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="r-sec" style="padding-top:0">
+    <div class="r-sec-title">💌 당신에게 전하는 말</div>
+    <div class="advice-list" id="advice-list"></div>
+  </div>
+
+  <div class="r-sec" style="padding-top:0">
+    <div class="r-sec-title">🌟 변태력 공식 선언</div>
+    <div class="decl-box"><p id="decl-text"></p></div>
+  </div>
+
+  <div class="done-wrap">
+    <button class="save-btn" id="save-btn" onclick="saveResult()">📸 결과 저장하기</button>
+    <button class="done-btn" onclick="completeTest()">테스트 완료하기 🎉</button>
+    <p class="save-hint" id="save-hint"></p>
+  </div>
+</section>
+
+<div id="ov">
+  <div class="ov-e" id="ov-e"></div>
+  <div class="ov-t" id="ov-t"></div>
+  <div class="ov-d" id="ov-d"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const TYPES = {
+  A: {
+    name:'순수 변태', sub:'The Pure Weirdo 🌸',
+    emoji:'🌸', color:'var(--c1)', light:'#FFF0F6', border:'var(--c1)',
+    kw:['순수한 척','사실 다 보임','관찰력 甲','내 맘속의 드라마','겉보기엔 정상'],
+    desc:'겉으론 완전 순수한데 속으론 별의별 생각 다 하는 타입이에요. 남들 눈엔 맑아 보이는데 사실 관찰력이 무시무시하고 혼자 상상의 세계가 엄청 풍부해요. 누구보다 순수한 변태.',
+    best:'철학 변태', bestD:'둘이 만나면 서로 이상한 생각 공유하면서 세상에서 제일 재밌는 대화 함',
+    good:'무해 변태', goodD:'순수함끼리 만나서 세상 제일 평화로운 조합. 근데 둘 다 속엔 다 있음',
+    advice:[
+      {i:'🌸',t:'<strong>당신의 순수함은 가장 강력한 무기예요.</strong> 사람들이 방심하게 만드는 능력이 탁월해요.'},
+      {i:'💭',t:'<strong>혼자 상상하는 것도 좋지만 가끔은 꺼내놔도 괜찮아요.</strong> 생각보다 공감하는 사람 많아요.'},
+      {i:'👀',t:'<strong>관찰력을 긍정적으로 써봐요.</strong> 남들이 못 보는 걸 보는 눈이 재능이에요.'}
+    ],
+    decl:'<strong>이 세상에서 제일 위험한 타입</strong>이 사실 당신이에요. 순수한 척하면서 다 보고 다 알고 있는 그 능력. 부끄러워하지 말고 당당하게 — 당신은 <strong>순수 변태 공식 인증</strong>을 받았습니다 🌸'
+  },
+  B: {
+    name:'집착 변태', sub:'The Obsession Master 💘',
+    emoji:'💘', color:'var(--c5)', light:'#FFE8F4', border:'var(--c5)',
+    kw:['한 번 꽂히면 끝','정주행 필수','덕후 기질','파고들기 전문','집착은 사랑'],
+    desc:'뭔가 좋아지기 시작하면 완전히 빠져드는 타입. 연예인이든 음식이든 드라마든 한 번 꽂히면 관련된 것 전부 수집하고 정주행하고 전문가 수준이 될 때까지 파고들어요. 집착의 달인.',
+    best:'관음 변태', bestD:'얘가 정보 수집하면 내가 분석 완료. 최강 덕후 팀 결성',
+    good:'우주 변태', goodD:'서로 이상한 취향 공유하면서 새벽까지 대화 가능',
+    advice:[
+      {i:'💘',t:'<strong>집착력은 최고의 열정이에요.</strong> 그 에너지를 인생 목표에 쓰면 무적이 돼요.'},
+      {i:'⚖️',t:'<strong>가끔은 쉬어가도 돼요.</strong> 모든 걸 파고들다 보면 지칠 수 있어요.'},
+      {i:'🌈',t:'<strong>당신의 덕력을 자랑해요.</strong> 그 열정을 이해하는 사람이 분명히 있어요.'}
+    ],
+    decl:'<strong>집착은 부끄러운 게 아니에요. 그건 사랑이에요.</strong> 뭔가를 이렇게까지 좋아할 수 있다는 것 자체가 재능. 당신은 <strong>집착 변태 공식 인증</strong>을 받았습니다 💘'
+  },
+  C: {
+    name:'철학 변태', sub:'The Philosopher Weirdo 🧠',
+    emoji:'🧠', color:'var(--c3)', light:'#F4EEFF', border:'var(--c3)',
+    kw:['새벽 3시 사색','존재 의문','남들이 이해 못 함','혼자 세계 구축','생각의 우주'],
+    desc:'아무도 안 하는 생각을 혼자 하고 있는 타입이에요. "거울 속 나는 나인가", "시간은 왜 흐르는가" 같은 질문을 진지하게 고민해요. 남들은 이해 못 하지만 그게 오히려 매력.',
+    best:'우주 변태', bestD:'둘이 만나면 새벽 5시까지 우주와 존재에 대해 대화하는 전설이 탄생함',
+    good:'순수 변태', goodD:'순수 변태의 풍부한 상상력이 철학 변태의 세계와 만나면 폭발적 시너지',
+    advice:[
+      {i:'🧠',t:'<strong>당신의 생각은 틀린 게 아니에요.</strong> 남들보다 조금 더 깊이 생각하는 것뿐이에요.'},
+      {i:'✍️',t:'<strong>그 생각들을 기록해봐요.</strong> 나중에 보면 엄청난 것들이 담겨 있을 거예요.'},
+      {i:'🌙',t:'<strong>새벽 3시 사색 금지는 건강을 위해 권장하지만,</strong> 그 생각들은 소중하게 간직해요.'}
+    ],
+    decl:'당신의 머릿속은 <strong>누구도 들어가본 적 없는 우주</strong>예요. 이상한 게 아니라 남들보다 조금 더 깊은 것. 당신은 <strong>철학 변태 공식 인증</strong>을 받았습니다 🧠'
+  },
+  D: {
+    name:'도발 변태', sub:'The Provocateur 🎪',
+    emoji:'⚡', color:'var(--c6)', light:'#EAF3FF', border:'var(--c6)',
+    kw:['분위기 흔들기','말 한 마디로 터트림','반응 보는 게 재미','직언 전문','존재 자체가 자극'],
+    desc:'조용한 상황을 두고 볼 수 없는 타입이에요. 침묵하는 공간에 뜬금없는 드립 하나 던지거나, 모두가 조심할 때 직접 말하거나. 반응을 이끌어내는 것 자체가 재미인 도발의 달인.',
+    best:'폭발 변태', bestD:'도발하면 폭발이 오고 폭발 위에 도발이 얹혀서 우주 최강 케미 탄생',
+    good:'관음 변태', goodD:'내가 던지면 얘가 다 지켜봄. 관찰자와 행동자의 완벽한 분업',
+    advice:[
+      {i:'⚡',t:'<strong>그 에너지는 사람들을 살게 해줘요.</strong> 당신이 있으면 지루하지 않아요.'},
+      {i:'🕊️',t:'<strong>가끔은 조용히 관찰하는 것도 해봐요.</strong> 말하지 않아도 많은 걸 얻을 수 있어요.'},
+      {i:'🎯',t:'<strong>도발의 타이밍이 중요해요.</strong> 당신은 이미 그걸 알고 있을 거예요.'}
+    ],
+    decl:'세상에는 말하는 사람과 듣는 사람이 있어요. <strong>당신은 말하는 쪽</strong>이에요. 그리고 그 말이 세상을 재밌게 만들어요. 당신은 <strong>도발 변태 공식 인증</strong>을 받았습니다⚡'
+  },
+  E: {
+    name:'관음 변태', sub:'The Keen Observer 👁️',
+    emoji:'👁️', color:'var(--c2)', light:'#FFF6EC', border:'var(--c2)',
+    kw:['남의 얘기 다 들음','보는 척 안 보는 척','정보력 최강','탐정 기질','몰래 다 파악'],
+    desc:'보는 척 안 하는데 사실 다 보고 있는 타입이에요. 카페 옆 자리 대화, 유튜브 알고리즘 추천 영상, 친구 인스타 팔로워 목록... 뭐든 궁금하면 확인해야 하는 타고난 탐정.',
+    best:'집착 변태', bestD:'내가 정보 수집하면 얘가 정주행 완료. 최강 정보 처리 팀',
+    good:'도발 변태', goodD:'얘가 뭔가 던지면 내가 반응 다 관찰하는 관찰자+행동자 콤비',
+    advice:[
+      {i:'👁️',t:'<strong>관찰력은 최고의 능력이에요.</strong> 남들이 못 보는 걸 먼저 보는 눈이 있어요.'},
+      {i:'🤐',t:'<strong>아는 것과 말하는 것은 구분해요.</strong> 다 알아도 다 말할 필요는 없어요.'},
+      {i:'🔍',t:'<strong>그 탐구 정신을 좋은 곳에 써봐요.</strong> 타고난 리서처예요.'}
+    ],
+    decl:'당신은 <strong>아무것도 놓치지 않아요.</strong> 그것이 능력이에요. 세상의 숨겨진 것들을 가장 먼저 발견하는 사람. 당신은 <strong>관음 변태 공식 인증</strong>을 받았습니다 👁️'
+  },
+  F: {
+    name:'폭발 변태', sub:'The Reactor 🔥',
+    emoji:'🔥', color:'var(--c7)', light:'#FFF0F0', border:'var(--c7)',
+    kw:['감정 즉시 폭발','참는 게 스트레스','리뷰 폭격 전문','드라마 결말 원고 씀','반응이 큰 편'],
+    desc:'감정 필터가 얇아서 좋은 것도 싫은 것도 즉시 폭발하는 타입이에요. 드라마 결말이 마음에 안 들면 리뷰 폭격, 기분 좋으면 주변 모두에게 공유. 에너지가 남아넘치는 폭발 머신.',
+    best:'도발 변태', bestD:'도발+폭발 = 케미 폭발. 둘이 있으면 주변 사람들 다 웃음',
+    good:'무해 변태', goodD:'내가 폭발하면 얘가 부드럽게 중화시켜줌. 완벽한 밸런스',
+    advice:[
+      {i:'🔥',t:'<strong>그 에너지는 세상에서 제일 강한 원동력이에요.</strong> 폭발적 열정이 많은 걸 이뤄요.'},
+      {i:'🌬️',t:'<strong>가끔은 한 박자 쉬어가봐요.</strong> 먼저 호흡하고 반응하면 더 강력해져요.'},
+      {i:'💪',t:'<strong>당신의 감정이 진짜예요.</strong> 꾸미지 않는 리액션이 사람들에게 신뢰를 줘요.'}
+    ],
+    decl:'당신의 감정은 <strong>거짓말을 못 해요.</strong> 그리고 그게 매력이에요. 세상에서 제일 솔직한 사람. 당신은 <strong>폭발 변태 공식 인증</strong>을 받았습니다 🔥'
+  },
+  G: {
+    name:'무해 변태', sub:'The Harmless One 🌿',
+    emoji:'🌿', color:'var(--c4)', light:'#EDFAF3', border:'var(--c4)',
+    kw:['사실 제일 정상','변태인 척','관찰만 함','조용한 구경꾼','속은 착함'],
+    desc:'솔직히 말하면 이 타입이 제일 정상에 가까워요. 이상한 것들을 보고 듣긴 하는데 크게 반응 안 하고 그냥 흘려보내는 타입. 변태력이 있긴 한데 본인도 잘 모르는 귀여운 타입.',
+    best:'폭발 변태', bestD:'내가 조용히 있으면 얘가 대신 폭발해줌. 최강 조화',
+    good:'순수 변태', goodD:'둘 다 겉으론 정상인데 속엔 뭔가 있음. 서로 이해하는 조합',
+    advice:[
+      {i:'🌿',t:'<strong>당신의 평온함이 주변을 안정시켜요.</strong> 그게 굉장한 능력이에요.'},
+      {i:'🎤',t:'<strong>가끔은 의견을 더 크게 말해봐요.</strong> 당신 생각이 더 재밌는 경우가 많아요.'},
+      {i:'✨',t:'<strong>무해하다는 게 가장 큰 변태력이에요.</strong> 이상하지 않은 것이 오히려 이상한 세상이니까요.'}
+    ],
+    decl:'이상한 테스트에서 <strong>가장 정상적인 결과가 나왔어요.</strong> 그런데 생각해보면 이 테스트를 여기까지 한 것 자체가 이미 변태 아닌가요? 당신은 <strong>무해 변태 공식 인증</strong>을 받았습니다 🌿'
+  },
+  H: {
+    name:'우주 변태', sub:'The Universe Weirdo 🌌',
+    emoji:'🌌', color:'var(--c8)', light:'#FFFBEC', border:'var(--c8)',
+    kw:['완전 다른 세계','혼자만의 우주','남들이 이해 불가','분류 불가 타입','존재 자체가 예술'],
+    desc:'이 테스트의 8가지 타입 중 어디에도 완전히 속하지 않는 타입이에요. 혼자만의 우주를 살고 있고, 남들이 이해 못 하는 게 당연해요. 분류 자체가 불가능한 진짜 변태 중의 변태.',
+    best:'철학 변태', bestD:'둘이 만나면 이 우주에서 가장 이상한 대화가 탄생함. 새벽 5시까지',
+    good:'집착 변태', goodD:'우주 변태의 세계를 집착 변태가 정주행하면서 이해하려고 함',
+    advice:[
+      {i:'🌌',t:'<strong>당신은 분류되지 않아요.</strong> 그게 당신의 가장 큰 매력이에요.'},
+      {i:'🪐',t:'<strong>혼자만의 세계가 있는 것은 선물이에요.</strong> 남들이 들어오지 못하는 공간을 가진 사람은 드물어요.'},
+      {i:'✨',t:'<strong>존재 자체가 예술이에요.</strong> 이해받으려 하지 말고 그냥 존재해요.'}
+    ],
+    decl:'이 테스트로 <strong>당신을 정의하는 건 불가능해요.</strong> 당신은 카테고리 밖에 있어요. 그리고 그게 가장 멋진 결과예요. 당신은 <strong>우주 변태 공식 인증</strong>을 받았습니다 🌌'
+  }
+};
+
+const TYPE_ORDER = ['A','B','C','D','E','F','G','H'];
+const TYPE_INFO = [
+  {k:'A', l:'🌸 순수 변태', c:'var(--c1)'},
+  {k:'B', l:'💘 집착 변태', c:'var(--c5)'},
+  {k:'C', l:'🧠 철학 변태', c:'var(--c3)'},
+  {k:'D', l:'⚡ 도발 변태', c:'var(--c6)'},
+  {k:'E', l:'👁️ 관음 변태', c:'var(--c2)'},
+  {k:'F', l:'🔥 폭발 변태', c:'var(--c7)'},
+  {k:'G', l:'🌿 무해 변태', c:'var(--c4)'},
+  {k:'H', l:'🌌 우주 변태', c:'var(--c8)'}
+];
+
+let scores = {}; TYPE_ORDER.forEach(k => scores[k] = 0);
+const TOTAL = 18;
+let curQ = 1, userName = '', winner = null;
+
+function handleStart() {
+  const v = document.getElementById('uname').value.trim();
+  const w = document.getElementById('name-warn');
+  if (!v) { w.classList.add('show'); document.getElementById('uname').focus(); return; }
+  w.classList.remove('show');
+  userName = v;
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  showQ(1); window.scrollTo(0, 0);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('uname').addEventListener('keydown', e => { if (e.key === 'Enter') handleStart(); });
+});
+
+function showQ(n) {
+  document.querySelectorAll('.q-slide').forEach(s => s.classList.remove('active'));
+  const s = document.getElementById('q' + n);
+  if (s) { s.style.animation = 'none'; s.offsetHeight; s.style.animation = ''; s.classList.add('active'); }
+  document.getElementById('qz-cur').textContent = n;
+  document.getElementById('qz-fill').style.width = ((n - 1) / TOTAL * 100) + '%';
+  window.scrollTo(0, 56);
+}
+
+function answer(qN, type, pts) {
+  scores[type] = (scores[type] || 0) + pts;
+  const sl = document.getElementById('q' + qN);
+  sl.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  setTimeout(() => { if (qN < TOTAL) { curQ = qN + 1; showQ(curQ); } else showResult(); }, 280);
+}
+
+function showResult() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+
+  const sorted = TYPE_ORDER.slice().sort((a, b) => (scores[b] || 0) - (scores[a] || 0));
+  winner = sorted[0];
+  const t = TYPES[winner];
+
+  /* 히어로 */
+  document.getElementById('r-bg').style.background =
+    `radial-gradient(ellipse 100% 80% at 50% 0%, ${t.light} 0%, transparent 70%)`;
+  const badge = document.getElementById('r-badge');
+  badge.textContent = t.kw[0];
+  badge.style.background = t.light; badge.style.color = t.color; badge.style.borderColor = t.color;
+  document.getElementById('r-emoji').textContent = t.emoji;
+  document.getElementById('r-name').textContent = t.name;
+  document.getElementById('r-name').style.color = t.color;
+  document.getElementById('r-sub-name').textContent = t.sub;
+  document.getElementById('r-desc').textContent = t.desc;
+
+  /* 점수 바 */
+  const total = TYPE_ORDER.reduce((s, k) => s + (scores[k] || 0), 0) || 1;
+  const rw = document.getElementById('score-rows');
+  rw.innerHTML = '';
+  TYPE_INFO.forEach(o => {
+    const pct = Math.round((scores[o.k] || 0) / total * 100);
+    const row = document.createElement('div');
+    row.className = 'score-row';
+    row.innerHTML = `
+      <div class="score-lbl-wrap">
+        <span class="score-e">${o.l.split(' ')[0]}</span>
+        <span class="score-l" style="color:${o.c}">${o.l.split(' ').slice(1).join(' ')}</span>
+      </div>
+      <div class="score-track"><div class="score-fill" id="sf-${o.k}" style="background:${o.c}"></div></div>
+      <div class="score-pct" style="color:${o.c}" id="sv-${o.k}">0%</div>`;
+    rw.appendChild(row);
+  });
+  setTimeout(() => {
+    TYPE_INFO.forEach(o => {
+      const pct = Math.round((scores[o.k] || 0) / total * 100);
+      document.getElementById('sf-' + o.k).style.width = pct + '%';
+      document.getElementById('sv-' + o.k).textContent = pct + '%';
+    });
+  }, 300);
+
+  /* 키워드 */
+  const kw = document.getElementById('kw-wrap');
+  kw.innerHTML = '';
+  t.kw.forEach(w => {
+    const s = document.createElement('span');
+    s.className = 'kw-tag'; s.textContent = w;
+    s.style.color = t.color; s.style.borderColor = t.color; s.style.background = t.light;
+    kw.appendChild(s);
+  });
+
+  /* 궁합 */
+  document.getElementById('best-name').textContent = t.best;
+  document.getElementById('best-name').style.color = t.color;
+  document.getElementById('best-desc').textContent = t.bestD;
+  document.getElementById('good-name').textContent = t.good;
+  document.getElementById('good-name').style.color = t.color;
+  document.getElementById('good-desc').textContent = t.goodD;
+
+  /* 조언 */
+  const al = document.getElementById('advice-list');
+  al.innerHTML = '';
+  t.advice.forEach(a => {
+    const d = document.createElement('div');
+    d.className = 'advice-item';
+    d.innerHTML = `<div class="advice-ico">${a.i}</div><div class="advice-txt">${a.t}</div>`;
+    al.appendChild(d);
+  });
+
+  /* 선언 */
+  document.getElementById('decl-text').innerHTML = t.decl;
+}
+
+async function saveResult() {
+  const btn  = document.getElementById('save-btn');
+  const hint = document.getElementById('save-hint');
+  btn.disabled = true;
+  btn.textContent = '⏳ 이미지 만드는 중...';
+  hint.textContent = '';
+
+  try {
+    const target = document.getElementById('result');
+    const canvas = await html2canvas(target, {
+      backgroundColor: '#FFFDF5',
+      scale: 2,
+      useCORS: true,
+      scrollX: 0,
+      scrollY: -window.scrollY,
+      windowWidth: document.documentElement.scrollWidth,
+      windowHeight: target.scrollHeight
+    });
+
+    const link = document.createElement('a');
+    const t = winner ? TYPES[winner] : TYPES['A'];
+    link.download = `변태력테스트_${userName}_${t.name}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    btn.disabled = false;
+    btn.textContent = '✅ 저장 완료!';
+    hint.textContent = '이미지가 다운로드됐어요 📸';
+    setTimeout(() => {
+      btn.textContent = '📸 결과 저장하기';
+      hint.textContent = '';
+    }, 2500);
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = '📸 결과 저장하기';
+    hint.textContent = '저장에 실패했어요. 다시 시도해주세요 🥺';
+  }
+}
+
+function completeTest() {
+  const t = winner ? TYPES[winner] : TYPES['A'];
+  document.getElementById('ov-e').textContent = t.emoji;
+  document.getElementById('ov-t').textContent = userName + '님은 ' + t.name + '!';
+  document.getElementById('ov-t').style.color = t.color;
+  document.getElementById('ov-d').innerHTML = t.sub + '<br><br>잠시 후 창이 닫힐 거예요 🎉';
+  document.getElementById('ov').classList.add('show');
+  setTimeout(() => window.close(), 3000);
+}
+</script>
+</body>
+</html>
